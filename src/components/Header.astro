@@ -1,0 +1,41 @@
+---
+const links = [
+  { href: '/#work', label: 'Trabalhos' },
+  { href: '/archive', label: 'Archive' },
+  { href: '/#about', label: 'Sobre' },
+  { href: '/#contact', label: 'Contato' },
+];
+---
+<header class="container header">
+  <a href="/" class="brand">Johnson Carvalho</a>
+  <nav aria-label="Principal">
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<style>
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    justify-content: space-between;
+    align-items: center;
+    padding-block: var(--space-6);
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-small);
+  }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>

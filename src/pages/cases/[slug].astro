@@ -1,0 +1,110 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title} · Johnson Carvalho`} description={d.summary}>
+  <article>
+    <header class="container case-hero">
+      <p class="eyebrow">{d.client}</p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <dl class="facts">
+        <div><dt>Papel</dt><dd>{d.role}</dd></div>
+        <div><dt>Ano</dt><dd>{d.year}</dd></div>
+        <div><dt>Setor</dt><dd>{d.sector}</dd></div>
+        {d.awards.length > 0 && <div><dt>Prêmios</dt><dd>{d.awards.join(', ')}</dd></div>}
+      </dl>
+    </header>
+
+    <div class="container cover"><Placeholder label={d.cover} ratio="16 / 9" /></div>
+
+    <div class="container body">
+      <Content />
+    </div>
+
+    {d.results.length > 0 && (
+      <section class="container results" aria-labelledby="results-title">
+        <h2 id="results-title">Resultados</h2>
+        <ul>
+          {d.results.map((r) => <li><p class="value">{r.value}</p><p class="eyebrow">{r.label}</p></li>)}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+<style>
+  .case-hero {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-16) var(--space-12);
+  }
+  h1 {
+    max-width: 20ch;
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+  .lede {
+    max-width: var(--measure);
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--color-text-muted);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-6);
+    margin: var(--space-8) 0 0;
+    padding-top: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  dt { font-size: var(--text-small); color: var(--color-text-muted); }
+  dd { margin: 0; }
+  .cover { padding-bottom: var(--space-24); }
+  .body {
+    display: grid;
+    gap: var(--space-6);
+    max-width: calc(var(--measure) + 2 * var(--grid-margin));
+  }
+  .body :global(h2) {
+    margin-top: var(--space-16);
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    letter-spacing: var(--tracking-h2);
+  }
+  .body :global(h2:first-child) { margin-top: 0; }
+  .body :global(.ph) { margin-block: var(--space-8); }
+  .results { display: grid; gap: var(--space-8); padding-block: var(--space-24); }
+  .results h2 {
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    letter-spacing: var(--tracking-h2);
+  }
+  .results ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--grid-gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .results li {
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+  }
+  .value {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Archive · Johnson Carvalho">
+  <section class="container archive" aria-labelledby="archive-title">
+    <h1 id="archive-title">Archive</h1>
+    <p class="pending">[TEXTO PENDENTE] lista de projetos anteriores</p>
+  </section>
+</Base>
+<style>
+  .archive { display: grid; gap: var(--space-6); padding-block: var(--space-16); }
+  h1 {
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+</style>

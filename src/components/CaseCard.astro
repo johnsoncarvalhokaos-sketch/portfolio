@@ -1,0 +1,30 @@
+---
+import Placeholder from './Placeholder.astro';
+interface Props { href: string; title: string; client: string; summary: string; cover: string; year: string }
+const { href, title, client, summary, cover, year } = Astro.props;
+---
+<article class="card">
+  <a href={href} class="link">
+    <Placeholder label={cover} ratio="4 / 3" />
+    <div class="meta">
+      <p class="eyebrow">{client} · {year}</p>
+      <h3>{title}</h3>
+      <p class="summary">{summary}</p>
+    </div>
+  </a>
+</article>
+<style>
+  .link {
+    display: grid;
+    gap: var(--space-4);
+    text-decoration: none;
+  }
+  .meta { display: grid; gap: var(--space-1); }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+  }
+  .summary { color: var(--color-text-muted); max-width: var(--measure); }
+  .link:hover h3 { text-decoration: underline; }
+</style>
